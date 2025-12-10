@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rally de los Signos</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="juegos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="game-body">
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../index.html#actividades" class="back-btn">← Volver</a>
+            <h1>🏁 Rally de los Signos – Carrera Matemática</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Posición:</span>
+                    <span id="position">0</span>/20
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Turnos:</span>
+                    <span id="turns">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Puntos:</span>
+                    <span id="points">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <div class="race-track">
+                <div class="track-container">
+                    <div class="track-cell start">🏁 Inicio</div>
+                    <div class="track-cell" data-position="1" data-type="normal"></div>
+                    <div class="track-cell" data-position="2" data-type="normal"></div>
+                    <div class="track-cell" data-position="3" data-type="turbo">⚡</div>
+                    <div class="track-cell" data-position="4" data-type="normal"></div>
+                    <div class="track-cell" data-position="5" data-type="normal"></div>
+                    <div class="track-cell" data-position="6" data-type="pantano">🐊</div>
+                    <div class="track-cell" data-position="7" data-type="normal"></div>
+                    <div class="track-cell" data-position="8" data-type="normal"></div>
+                    <div class="track-cell" data-position="9" data-type="reversa">🔄</div>
+                    <div class="track-cell" data-position="10" data-type="normal"></div>
+                    <div class="track-cell" data-position="11" data-type="normal"></div>
+                    <div class="track-cell" data-position="12" data-type="turbo">⚡</div>
+                    <div class="track-cell" data-position="13" data-type="normal"></div>
+                    <div class="track-cell" data-position="14" data-type="pantano">🐊</div>
+                    <div class="track-cell" data-position="15" data-type="normal"></div>
+                    <div class="track-cell" data-position="16" data-type="normal"></div>
+                    <div class="track-cell" data-position="17" data-type="reversa">🔄</div>
+                    <div class="track-cell" data-position="18" data-type="normal"></div>
+                    <div class="track-cell" data-position="19" data-type="normal"></div>
+                    <div class="track-cell finish">🏆 Meta</div>
+                </div>
+                <div class="player-marker" id="player-marker">🚗</div>
+            </div>
+
+            <div class="question-panel">
+                <div class="question-box">
+                    <h2>Resuelve para avanzar:</h2>
+                    <div class="operation" id="operation">-5 + (-7)</div>
+                    <div class="answer-input-container">
+                        <input type="number" id="answer-input" placeholder="Tu respuesta" autofocus>
+                        <button id="submit-btn" class="submit-btn">Avanzar</button>
+                    </div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <div class="special-cells-info">
+                    <h3>Casillas Especiales:</h3>
+                    <ul>
+                        <li>⚡ <strong>Turbo:</strong> Avanzas 2 casillas extra</li>
+                        <li>🐊 <strong>Pantano:</strong> Retrocedes 1 casilla</li>
+                        <li>🔄 <strong>Reversa:</strong> Cambias de dirección</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="victory-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 ¡Has ganado el Rally!</h2>
+                <p>Has completado la carrera matemática</p>
+                <div class="final-stats">
+                    <p>Turnos totales: <strong id="final-turns">0</strong></p>
+                    <p>Puntos finales: <strong id="final-points">0</strong></p>
+                </div>
+                <button onclick="restartGame()" class="restart-btn">Jugar de nuevo</button>
+                <a href="../index.html#actividades" class="back-btn">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="rally.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Educativa - Números Enteros</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Slider de Imágenes -->
+    <section class="image-slider">
+        <div class="slider-container">
+            <!-- Video Introductorio -->
+            <div class="slide video-slide active">
+                <div class="video-container">
+                    <!-- Opción 1: Video de YouTube (recomendado) -->
+                    <iframe 
+                        id="intro-video"
+                        class="slider-video"
+                        src="https://www.youtube.com/embed/dayfz0ff1Mc?autoplay=1&mute=1&loop=1&playlist=dayfz0ff1Mc&controls=1&modestbranding=1&rel=0&enablejsapi=1"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                    </iframe>
+                    <!-- Opción 2: Video local (descomentar si tienes video local) -->
+                    <!--
+                    <video class="slider-video" autoplay muted loop playsinline>
+                        <source src="videos/video-introductorio.mp4" type="video/mp4">
+                        <source src="videos/video-introductorio.webm" type="video/webm">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                    -->
+                </div>
+                <div class="slide-overlay video-overlay"></div>
+                <div class="slide-content video-content">
+                    <h2>🎬 Video Introductorio</h2>
+                    <p>Bienvenido a la Plataforma Educativa de Números Enteros</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/maestro-jose.jpg" alt="Maestro José Gregorio Núñez" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%234A90E2%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22 font-size=%2224%22 font-family=%22Arial%22%3EMaestro José Gregorio Núñez%3C/text%3E%3C/svg%3E'">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h2>Maestro José Gregorio Núñez</h2>
+                    <p>Co-creador de la Plataforma Educativa</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/maestra-gabriela.jpg" alt="Maestra Gabriela Paulino" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%2350C878%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22 font-size=%2224%22 font-family=%22Arial%22%3EMaestra Gabriela Paulino%3C/text%3E%3C/svg%3E'">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h2>Maestra Gabriela Paulino</h2>
+                    <p>Co-creadora de la Plataforma Educativa</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/matematicas-educacion.jpg" alt="Matemáticas y Educación" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23667eea%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22 font-size=%2224%22 font-family=%22Arial%22%3EMatemáticas y Educación%3C/text%3E%3C/svg%3E'">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h2>Plataforma Educativa</h2>
+                    <p>Aprendizaje interactivo de números enteros</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="images/gamificacion.jpg" alt="Gamificación Educativa" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23FF6B6B%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22white%22 font-size=%2224%22 font-family=%22Arial%22%3EGamificación Educativa%3C/text%3E%3C/svg%3E'">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <h2>Gamificación</h2>
+                    <p>Aprende jugando con nuestros recursos interactivos</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Controles del Slider -->
+        <button class="slider-btn prev-btn" aria-label="Anterior">‹</button>
+        <button class="slider-btn next-btn" aria-label="Siguiente">›</button>
+        
+        <!-- Indicadores -->
+        <div class="slider-indicators">
+            <span class="indicator active" data-slide="0" title="Video Introductorio">▶️</span>
+            <span class="indicator" data-slide="1"></span>
+            <span class="indicator" data-slide="2"></span>
+            <span class="indicator" data-slide="3"></span>
+            <span class="indicator" data-slide="4"></span>
+        </div>
+    </section>
+
+    <!-- Portada Principal -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Plataforma Educativa de Matemática – Números Enteros</h1>
+                <p class="hero-subtitle">Creada por el maestro <strong>José Gregorio Núñez</strong> y la maestra <strong>Gabriela Paulino</strong></p>
+                <a href="#materiales" class="btn-explore">Explorar Recursos</a>
+            </div>
+            <div class="hero-image">
+                <div class="math-icon">🔢</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">📚 Números Enteros</a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#materiales">Materiales</a></li>
+                <li><a href="#actividades">Actividades</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sección 1: Materiales en Video y Digitales -->
+    <section id="materiales" class="section materials-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Materiales en Video y OVAS Interactivas</h2>
+                <p class="section-description">
+                    Recursos interactivos y audiovisuales para reforzar el aprendizaje de los números enteros.
+                </p>
+            </div>
+            
+            <div class="resources-grid">
+                <a href="https://wordwall.net/es/resource/103908925" target="_blank" class="resource-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>OVA - Wordwall 1</h3>
+                    <p>Actividad interactiva de números enteros</p>
+                    <span class="card-link">Abrir recurso →</span>
+                </a>
+
+                <a href="https://wordwall.net/es/resource/3774752/n%C3%BAmeros-enteros" target="_blank" class="resource-card">
+                    <div class="card-icon">🧩</div>
+                    <h3>OVA - Wordwall 2</h3>
+                    <p>Ejercicios de números enteros</p>
+                    <span class="card-link">Abrir recurso →</span>
+                </a>
+
+                <a href="https://wordwall.net/es/resource/4138781/n%C3%BAmeros-enteros" target="_blank" class="resource-card">
+                    <div class="card-icon">🎲</div>
+                    <h3>OVA - Wordwall 3</h3>
+                    <p>Práctica interactiva</p>
+                    <span class="card-link">Abrir recurso →</span>
+                </a>
+
+                <a href="https://www.liveworksheets.com/es/worksheet/es/matematicas/234696" target="_blank" class="resource-card">
+                    <div class="card-icon">📝</div>
+                    <h3>Liveworksheets</h3>
+                    <p>Ejercicios en línea</p>
+                    <span class="card-link">Abrir recurso →</span>
+                </a>
+
+                <a href="https://es.educaplay.com/recursos-educativos/29965-los_numeros_enteros.html" target="_blank" class="resource-card">
+                    <div class="card-icon">🎮</div>
+                    <h3>Educaplay</h3>
+                    <p>Recursos educativos interactivos</p>
+                    <span class="card-link">Abrir recurso →</span>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=dayfz0ff1Mc" target="_blank" class="resource-card video-card">
+                    <div class="card-icon">▶️</div>
+                    <h3>Video Tutorial 1</h3>
+                    <p>Introducción a números enteros</p>
+                    <span class="card-link">Ver video →</span>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=G0o9qedyQU0&list=PLeySRPnY35dG1HI0lMYzMbZULNZ89FL5G" target="_blank" class="resource-card video-card">
+                    <div class="card-icon">📺</div>
+                    <h3>Serie de Videos</h3>
+                    <p>Playlist completa de números enteros</p>
+                    <span class="card-link">Ver playlist →</span>
+                </a>
+
+                <a href="https://www.youtube.com/watch?v=CKUpq_38pOM" target="_blank" class="resource-card video-card">
+                    <div class="card-icon">🎥</div>
+                    <h3>Video Tutorial 2</h3>
+                    <p>Operaciones con enteros</p>
+                    <span class="card-link">Ver video →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Actividades y Gamificación -->
+    <section id="actividades" class="section activities-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Actividades y Gamificación</h2>
+                <p class="section-description">
+                    Actividades interactivas para reforzar los conceptos de números enteros a través del juego.
+                </p>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Actividad 1 -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🏰</div>
+                        <h3>Laberinto de los Enteros</h3>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">
+                            Un laberinto donde cada casilla incluye una operación. Si fallan retroceden; si aciertan avanzan.
+                        </p>
+                        <div class="concepts">
+                            <h4>Conceptos:</h4>
+                            <ul>
+                                <li>Suma</li>
+                                <li>Resta</li>
+                                <li>Multiplicación</li>
+                                <li>División</li>
+                            </ul>
+                        </div>
+                        <div class="examples">
+                            <h4>Ejemplos:</h4>
+                            <ul>
+                                <li>(−7 + 12)</li>
+                                <li>(−3 × 5)</li>
+                                <li>(20 ÷ −4)</li>
+                                <li>−15 − 10</li>
+                            </ul>
+                        </div>
+                        <div class="gamification">
+                            <h4>🎮 Gamificación:</h4>
+                            <p>Escudos y pociones por rutas sin errores.</p>
+                        </div>
+                        <a href="juegos/laberinto-enteros.html" class="play-btn">🎮 Jugar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Actividad 2 -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🚪</div>
+                        <h3>Escape Room Matemático – "El Reino de los Reales"</h3>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">
+                            Retos matemáticos en diferentes salas temáticas que requieren resolver operaciones mixtas y problemas reales.
+                        </p>
+                        <div class="concepts">
+                            <h4>Conceptos:</h4>
+                            <ul>
+                                <li>Operaciones mixtas</li>
+                                <li>Problemas reales</li>
+                            </ul>
+                        </div>
+                        <div class="retos">
+                            <h4>Retos incluidos:</h4>
+                            <ul>
+                                <li>🌡️ Sala del clima: Cambio de temperatura</li>
+                                <li>🏦 Sala del banco: Saldo bancario</li>
+                                <li>⛰️ Sala del abismo: Movimientos bajo tierra</li>
+                            </ul>
+                        </div>
+                        <div class="gamification">
+                            <h4>🎮 Gamificación:</h4>
+                            <p>Llaves virtuales para avanzar entre habitaciones.</p>
+                        </div>
+                        <a href="juegos/escape-room.html" class="play-btn">🎮 Jugar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Actividad 3 -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">⚔️</div>
+                        <h3>Coliseo de los Enteros – Duelo de Operaciones</h3>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">
+                            Equipos gladiadores compiten con tarjetas de operaciones. Puntos de fuerza por aciertos.
+                        </p>
+                        <div class="concepts">
+                            <h4>Conceptos:</h4>
+                            <ul>
+                                <li>Operaciones básicas con enteros</li>
+                            </ul>
+                        </div>
+                        <div class="examples">
+                            <h4>Ejemplos de rondas:</h4>
+                            <ul>
+                                <li>−8 + 13</li>
+                                <li>5 × (−4)</li>
+                                <li>−36 ÷ 9</li>
+                            </ul>
+                        </div>
+                        <div class="gamification">
+                            <h4>🎮 Gamificación:</h4>
+                            <p>Espadas (doble puntaje), armaduras (pistas) y escudos.</p>
+                        </div>
+                        <a href="juegos/coliseo-enteros.html" class="play-btn">🎮 Jugar Ahora</a>
+                    </div>
+                </div>
+
+                <!-- Actividad 4 -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-icon">🏁</div>
+                        <h3>Rally de los Signos – Carrera Matemática</h3>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">
+                            Tablero tipo carrera con operaciones para poder avanzar. Casillas especiales con efectos únicos.
+                        </p>
+                        <div class="concepts">
+                            <h4>Conceptos:</h4>
+                            <ul>
+                                <li>Suma de enteros</li>
+                                <li>Resta de enteros</li>
+                            </ul>
+                        </div>
+                        <div class="examples">
+                            <h4>Ejemplos:</h4>
+                            <ul>
+                                <li>−5 + (−7)</li>
+                                <li>12 − 18</li>
+                                <li>−16 + 24</li>
+                            </ul>
+                        </div>
+                        <div class="gamification">
+                            <h4>🎮 Gamificación:</h4>
+                            <p>Casillas especiales: Turbo ⚡, Pantano 🐊, Reversa 🔄</p>
+                        </div>
+                        <a href="juegos/rally-signos.html" class="play-btn">🎮 Jugar Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">
+                © 2025 – Plataforma Educativa creada por <strong>José Gregorio Núñez</strong> & <strong>Gabriela Paulino</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Chatbox Animado -->
+    <div class="chatbox-container" id="chatbox-container">
+        <div class="chatbox-header" id="chatbox-header">
+            <div class="chatbox-avatar">
+                <div class="avatar-face">😊</div>
+            </div>
+            <div class="chatbox-info">
+                <h3>Matemático Amigo</h3>
+                <p>¡Hola! ¿Necesitas ayuda?</p>
+            </div>
+            <button class="chatbox-toggle" id="chatbox-toggle">×</button>
+        </div>
+        <div class="chatbox-body" id="chatbox-body">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>¡Hola! Soy tu amigo matemático. ¿En qué puedo ayudarte con los números enteros? 😊</p>
+                    </div>
+                </div>
+            </div>
+            <div class="quick-questions">
+                <button class="quick-btn" data-question="¿Qué son los números enteros?">¿Qué son los números enteros?</button>
+                <button class="quick-btn" data-question="¿Cómo se suman enteros?">¿Cómo se suman enteros?</button>
+                <button class="quick-btn" data-question="¿Cómo se restan enteros?">¿Cómo se restan enteros?</button>
+            </div>
+            <div class="chatbox-input-container">
+                <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." autocomplete="off">
+                <button id="send-btn" class="send-btn">📤</button>
+            </div>
+        </div>
+        <button class="chatbox-bubble" id="chatbox-bubble">
+            <span class="bubble-icon">💬</span>
+            <span class="bubble-pulse"></span>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="chatbox.js"></script>
+</body>
+</html>
+

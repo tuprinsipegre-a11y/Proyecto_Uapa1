@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coliseo de los Enteros</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="juegos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="game-body">
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../index.html#actividades" class="back-btn">← Volver</a>
+            <h1>⚔️ Coliseo de los Enteros – Duelo de Operaciones</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Ronda:</span>
+                    <span id="round">1</span>/5
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tu Fuerza:</span>
+                    <span id="player-strength">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Oponente:</span>
+                    <span id="opponent-strength">100</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Espadas:</span>
+                    <span id="swords">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Armaduras:</span>
+                    <span id="armors">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <div class="arena-display">
+                <div class="gladiator player-gladiator">
+                    <div class="gladiator-icon">🛡️</div>
+                    <h3>Tu Equipo</h3>
+                    <div class="health-bar">
+                        <div class="health-fill" id="player-health" style="width: 100%"></div>
+                    </div>
+                </div>
+                <div class="vs-indicator">VS</div>
+                <div class="gladiator opponent-gladiator">
+                    <div class="gladiator-icon">⚔️</div>
+                    <h3>Oponente</h3>
+                    <div class="health-bar">
+                        <div class="health-fill opponent" id="opponent-health" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-panel">
+                <div class="question-box">
+                    <h2>Resuelve rápido para atacar:</h2>
+                    <div class="operation" id="operation">-8 + 13</div>
+                    <div class="answer-input-container">
+                        <input type="number" id="answer-input" placeholder="Tu respuesta" autofocus>
+                        <button id="submit-btn" class="submit-btn">Atacar</button>
+                    </div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <div class="power-ups">
+                    <h3>Poderes disponibles:</h3>
+                    <div class="power-up-buttons">
+                        <button id="use-sword" class="power-btn" disabled>
+                            ⚔️ Espada (Doble daño) - <span id="sword-count">0</span>
+                        </button>
+                        <button id="use-armor" class="power-btn" disabled>
+                            🛡️ Armadura (Pista) - <span id="armor-count">0</span>
+                        </button>
+                    </div>
+                    <div id="hint" class="hint"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="victory-modal" class="modal">
+            <div class="modal-content">
+                <h2>🏆 ¡Victoria!</h2>
+                <p>Has derrotado a todos los oponentes en el Coliseo</p>
+                <div class="final-stats">
+                    <p>Rondas ganadas: <strong id="final-rounds">0</strong>/5</p>
+                    <p>Fuerza final: <strong id="final-strength">0</strong></p>
+                </div>
+                <button onclick="restartGame()" class="restart-btn">Jugar de nuevo</button>
+                <a href="../index.html#actividades" class="back-btn">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="coliseo.js"></script>
+</body>
+</html>
+

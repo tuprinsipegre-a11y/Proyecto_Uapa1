@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room - El Reino de los Reales</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="juegos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="game-body">
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../index.html#actividades" class="back-btn">← Volver</a>
+            <h1>🚪 Escape Room: El Reino de los Reales</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Sala:</span>
+                    <span id="current-room">Sala del Clima</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Llaves:</span>
+                    <span id="keys">0</span>/3
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Puntos:</span>
+                    <span id="points">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <div class="room-display" id="room-display">
+                <div class="room-icon" id="room-icon">🌡️</div>
+                <h2 id="room-title">Sala del Clima</h2>
+                <p id="room-description">Resuelve problemas relacionados con cambios de temperatura usando números enteros.</p>
+            </div>
+
+            <div class="question-panel">
+                <div class="question-box">
+                    <h3 id="problem-title">Problema:</h3>
+                    <div class="problem-text" id="problem-text">
+                        La temperatura era de 15°C y bajó 23 grados. ¿Cuál es la nueva temperatura?
+                    </div>
+                    <div class="answer-input-container">
+                        <input type="number" id="answer-input" placeholder="Tu respuesta" autofocus>
+                        <button id="submit-btn" class="submit-btn">Resolver</button>
+                    </div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <div class="rooms-progress">
+                    <div class="room-indicator active" data-room="0">🌡️ Clima</div>
+                    <div class="room-indicator" data-room="1">🏦 Banco</div>
+                    <div class="room-indicator" data-room="2">⛰️ Abismo</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="victory-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 ¡Has escapado!</h2>
+                <p>Has completado todas las salas del Reino de los Reales</p>
+                <div class="final-stats">
+                    <p>Puntos finales: <strong id="final-points">0</strong></p>
+                    <p>Llaves obtenidas: <strong id="final-keys">0</strong>/3</p>
+                </div>
+                <button onclick="restartGame()" class="restart-btn">Jugar de nuevo</button>
+                <a href="../index.html#actividades" class="back-btn">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="escape-room.js"></script>
+</body>
+</html>
+

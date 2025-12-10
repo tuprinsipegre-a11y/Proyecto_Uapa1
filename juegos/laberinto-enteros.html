@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laberinto de los Enteros</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="juegos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="game-body">
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../index.html#actividades" class="back-btn">← Volver</a>
+            <h1>🏰 Laberinto de los Enteros</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Posición:</span>
+                    <span id="position">1</span>/<span id="total-cells">10</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Escudos:</span>
+                    <span id="shields">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Pociones:</span>
+                    <span id="potions">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Puntos:</span>
+                    <span id="points">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <div class="maze-visual">
+                <div class="maze-path">
+                    <div class="maze-cell" id="cell-0">🏁 Inicio</div>
+                    <div class="maze-cell" id="cell-1"></div>
+                    <div class="maze-cell" id="cell-2"></div>
+                    <div class="maze-cell" id="cell-3"></div>
+                    <div class="maze-cell" id="cell-4"></div>
+                    <div class="maze-cell" id="cell-5"></div>
+                    <div class="maze-cell" id="cell-6"></div>
+                    <div class="maze-cell" id="cell-7"></div>
+                    <div class="maze-cell" id="cell-8"></div>
+                    <div class="maze-cell" id="cell-9">🏆 Meta</div>
+                </div>
+            </div>
+
+            <div class="question-panel">
+                <div class="question-box">
+                    <h2>Resuelve la operación:</h2>
+                    <div class="operation" id="operation">-7 + 12</div>
+                    <div class="answer-input-container">
+                        <input type="number" id="answer-input" placeholder="Tu respuesta" autofocus>
+                        <button id="submit-btn" class="submit-btn">Responder</button>
+                    </div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+
+                <div class="game-info">
+                    <h3>📋 Instrucciones</h3>
+                    <ul>
+                        <li>Resuelve correctamente para avanzar</li>
+                        <li>Si fallas, retrocedes una casilla</li>
+                        <li>Gana escudos y pociones en rutas sin errores</li>
+                        <li>Llega a la meta para ganar</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="victory-modal" class="modal">
+            <div class="modal-content">
+                <h2>🎉 ¡Felicidades!</h2>
+                <p>Has completado el Laberinto de los Enteros</p>
+                <div class="final-stats">
+                    <p>Puntos finales: <strong id="final-points">0</strong></p>
+                    <p>Escudos obtenidos: <strong id="final-shields">0</strong></p>
+                    <p>Pociones obtenidas: <strong id="final-potions">0</strong></p>
+                </div>
+                <button onclick="restartGame()" class="restart-btn">Jugar de nuevo</button>
+                <a href="../index.html#actividades" class="back-btn">Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="laberinto.js"></script>
+</body>
+</html>
+
